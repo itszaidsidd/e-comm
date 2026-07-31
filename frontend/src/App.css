@@ -1,0 +1,54 @@
+nav{
+  background-color: skyblue;
+  color:white;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  align-items: center;
+}
+nav ul{
+  display: flex;
+  gap:50px;
+}
+nav ul li{
+  list-style: none;
+}
+nav ul li:hover{
+  font-weight: bold;
+  cursor: pointer;
+}
+nav ul li a{
+  color:white;
+  text-decoration: none;
+}
+.form{
+  margin: 50px auto;
+  width: 500px;
+}
+.form h1{
+  text-align: center;
+  margin-bottom: 20px;
+}
+form{
+  /* padding: 20px; */
+  display: flex;
+  flex-direction: column;
+  gap:30px;
+}
+
+form input{
+  padding: 10px;
+  border:2px solid skyblue;
+  border-radius: 5px;
+}
+form .btn{
+  width: 150px;
+  padding: 10px 20px;
+  background-color: skyblue;
+  /* color:white; */
+  font-weight: bold;
+}
+.error-msg{
+  color:red;
+  margin: -20px 0px;
+}
