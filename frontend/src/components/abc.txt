@@ -1,0 +1,14 @@
+ // const onSubmit=async(data)=>{
+  //   console.log(data.name,data.email,data.password)
+  //   let name=data.name
+  //   let email=data.email
+  //   let password=data.password
+  //   const result = await fetch('http://localhost:5000/register',{
+  //     method:'post',
+  //     body:JSON.stringify({name,email,password}),
+  //     headers:{
+  //       'Content-Type':'application/json'
+  //     },
+  //   })
+  //   console.log(result)
+  // }

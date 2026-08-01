@@ -9,8 +9,19 @@ const Signup = () => {
     formState: { errors },
   } = useForm()
 
-  const onSubmit=(data)=>{
-    console.log(data)
+ 
+  
+  const onSubmit=async(data)=>{
+    console.log(data.name,data.email,data.password)
+    let result = await fetch('http://localhost:5000/register',{
+      method:'post',
+      body:JSON.stringify(data),
+      headers:{
+        'Content-Type':'application/json'
+      },
+    })
+    result = await result.json()
+    console.log(result)
   }
 
   return (
@@ -21,7 +32,7 @@ const Signup = () => {
         {errors.name && <span className='error-msg'>Name field is required</span>}
         <input type="text" {...register('email', {required:true})} placeholder='Enter Email'/>
         {errors.email && <span className='error-msg'>Email field is required</span>}
-        <input type="text" {...register('password', {required:true})} placeholder='Enter Password'/>
+        <input type="password" {...register('password', {required:true})} placeholder='Enter Password'/>
         {errors.password && <span className='error-msg'>Password field is required</span>}
         <button className='btn'>Singup</button>
       </form>
