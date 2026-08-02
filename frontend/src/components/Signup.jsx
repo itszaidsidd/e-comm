@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
+import { useNavigate } from 'react-router-dom'
 
 const Signup = () => {
     const {
@@ -9,7 +10,7 @@ const Signup = () => {
     formState: { errors },
   } = useForm()
 
- 
+  const navigate=useNavigate();
   
   const onSubmit=async(data)=>{
     console.log(data.name,data.email,data.password)
@@ -22,7 +23,16 @@ const Signup = () => {
     })
     result = await result.json()
     console.log(result)
+    localStorage.setItem('user',JSON.stringify(result))
+    navigate('/')
   }
+
+  useEffect(()=>{
+    const auth=localStorage.getItem('user')
+    if(auth){
+      navigate('/')
+    }
+  })
 
   return (
     <div className='form'>
