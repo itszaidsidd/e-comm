@@ -16,9 +16,16 @@ const Navbar = () => {
             <li><Link to="/">Products</Link></li>
             <li><Link to="/add">Add Product</Link></li>
             <li><Link to="/update">Update Product</Link></li>
-            <li><Link to="/login">Login</Link></li>
-            <li>{auth?<Link to="/signup" onClick={logout} >Logout</Link>:
-            <Link to="/signup">Signup</Link>}</li>
+            {/* <li><Link to="/login">Login</Link></li> */}
+            {/* <li>{auth?<Link to="/signup" onClick={logout} >Logout</Link>:
+            <Link to="/signup">Signup</Link>}</li> */}
+            {
+              auth?<li><Link to="/signup" onClick={logout} >Logout</Link></li>:
+              <>
+              <li><Link to="/login">Login</Link></li>
+              <li><Link to="/signup">Signup</Link></li>
+              </>
+            }
         </ul>     
     </nav>
   )

@@ -32,7 +32,7 @@ const Signup = () => {
     if(auth){
       navigate('/')
     }
-  })
+  },[])
 
   return (
     <div className='form'>
